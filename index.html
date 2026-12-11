@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Crop Recommendation System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🌱 Smart Crop Recommendation</h1>
+    <p>Helping Farmers Choose the Right Crop</p>
+</header>
+
+<nav>
+    <a href="#" onclick="showHome()">Home</a>
+    <a href="#" onclick="showForm()">Recommend Crop</a>
+    <a href="#about">About</a>
+</nav>
+
+<main>
+    <section id="home">
+        <h2>Welcome to Crop Recommendation System</h2>
+        <p>
+            Find suitable crops based on your soil,
+            nutrients and weather conditions.
+        </p>
+        <button onclick="showForm()">Get Started</button>
+    </section>
+
+    <section id="inputSection" class="hidden">
+        <h2>Enter Agricultural Details</h2>
+
+        <form id="cropForm">
+
+            <label>State</label>
+            <input type="text" id="state" placeholder="Enter state" required>
+
+            <label>District</label>
+            <input type="text" id="district" placeholder="Enter district" required>
+
+            <label>Soil Type</label>
+            <select id="soil" required>
+                <option value="">Select Soil</option>
+                <option value="black">Black Soil</option>
+                <option value="red">Red Soil</option>
+                <option value="loamy">Loamy Soil</option>
+                <option value="sandy">Sandy Soil</option>
+                <option value="clay">Clay Soil</option>
+            </select>
+
+            <label>Soil pH</label>
+            <input type="number" id="ph" min="0" max="14" step="0.1" required>
+
+            <label>Nitrogen (N)</label>
+            <input type="number" id="n" min="0" required>
+
+            <label>Phosphorus (P)</label>
+            <input type="number" id="p" min="0" required>
+
+            <label>Potassium (K)</label>
+            <input type="number" id="k" min="0" required>
+
+            <label>Temperature (°C)</label>
+            <input type="number" id="temperature" required>
+
+            <label>Humidity (%)</label>
+            <input type="number" id="humidity" min="0" max="100" required>
+
+            <label>Rainfall (mm)</label>
+            <input type="number" id="rainfall" min="0" required>
+
+            <label>Season</label>
+            <select id="season" required>
+                <option value="">Select Season</option>
+                <option value="kharif">Kharif</option>
+                <option value="rabi">Rabi</option>
+                <option value="summer">Summer</option>
+            </select>
+
+            <button type="submit">Recommend Crops</button>
+        </form>
+    </section>
+
+    <section id="resultSection" class="hidden">
+        <h2>🌾 Crop Recommendations</h2>
+        <div id="results"></div>
+
+        <div class="actions">
+            <button onclick="showForm()">Try Again</button>
+            <button onclick="showOtherCrops()">Other Recommendations</button>
+            <button onclick="showHome()">Home</button>
+            <button onclick="exitWebsite()">Exit</button>
+        </div>
+    </section>
+
+    <section id="detailsSection" class="hidden">
+        <h2>Crop Information</h2>
+        <div id="cropDetails"></div>
+        <button onclick="backToResults()">Back to Results</button>
+        <button onclick="showForm()">Try Again</button>
+    </section>
+
+    <section id="about">
+        <h2>About This Project</h2>
+        <p>
+            This project uses predefined agricultural rules
+            to recommend suitable crops. It does not use
+            artificial intelligence or machine learning.
+        </p>
+    </section>
+</main>
+
+<footer>
+    <p>Crop Recommendation System | 2026</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
